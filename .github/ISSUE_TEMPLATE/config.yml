@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/Luci011011/Hybrid-Post-Quantum-Encryption-Layer-for-IoT-Cloud-Devices/security/advisories/new
+    about: Please report security vulnerabilities privately
+  - name: Documentation Issue
+    url: https://github.com/Luci011011/Hybrid-Post-Quantum-Encryption-Layer-for-IoT-Cloud-Devices/issues/new
+    about: Report documentation issues or suggest improvements
+

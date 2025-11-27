@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  gateway:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - GATEWAY_HOST=0.0.0.0
+      - GATEWAY_PORT=8080
+      - SESSION_TIMEOUT=3600
+    volumes:
+      - ../certificates:/app/certificates
+      - ../logs:/app/logs
+    networks:
+      - pq-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  iot-client:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    environment:
+      - DEVICE_ID=test-device-001
+      - GATEWAY_URL=http://gateway:8080
+      - USE_MQTT=false
+    depends_on:
+      - gateway
+    networks:
+      - pq-network
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    networks:
+      - pq-network
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - pq-network
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  pq-network:
+    driver: bridge
+

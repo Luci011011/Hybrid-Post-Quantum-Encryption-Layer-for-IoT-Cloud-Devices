@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Certificates & Keys
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+certificates/private/
+*.secret
+
+# Configuration
+.env
+config.local.yaml
+secrets.yaml
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Docker
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project Specific
+benchmarks/results/
+monitoring/data/
+*.db
+*.sqlite
+
+# GitHub
+.github/ISSUE_TEMPLATE/custom.md
+
+# IDE - Cursor
+.cursor/
+

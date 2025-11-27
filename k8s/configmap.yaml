@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pq-gateway-config
+data:
+  config.yaml: |
+    gateway:
+      host: "0.0.0.0"
+      port: 8080
+      session_timeout: 3600
+      max_sessions: 10000
+    
+    security:
+      enable_rate_limiting: true
+      rate_limit_per_minute: 60
+      enable_anomaly_detection: true
+    
+    monitoring:
+      prometheus_enabled: true
+      metrics_port: 9091
+      log_level: "INFO"
+    
+    certificates:
+      ca_cert_path: "/app/certificates/ca.crt"
+      ca_key_path: "/app/certificates/ca.key"
+
